@@ -43,7 +43,7 @@ export const StickyMobileCTA: React.FC = () => {
 
               {/* CALL — Premium Inset Pod Pill */}
               <a
-                href="tel:+97143445990"
+                href={`tel:+${JAZZROCKERS_WHATSAPP_NUMBER}`}
                 onClick={() => trackEvent("phone_click", { location: "sticky_bottom_bar" })}
                 className="group flex-1 flex items-center justify-between pl-1 pr-2 py-1 rounded-full bg-gradient-to-r from-blue-50/90 via-sky-50 to-indigo-50/80 hover:from-blue-100 hover:to-indigo-100 border border-blue-200/70 shadow-[0_2px_8px_rgba(43,53,130,0.08)] transition-all duration-200 active:scale-[0.95]"
                 aria-label="Call jazzrockers"
