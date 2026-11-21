@@ -21,13 +21,18 @@ export const Header: React.FC = () => {
       </div>
 
       <div className="hidden lg:flex items-center gap-6 pr-4">
-        <div className="flex items-center gap-2">
+        <a
+          href={`tel:+${JAZZROCKERS_WHATSAPP_NUMBER}`}
+          onClick={() => trackEvent("phone_click", { location: "header" })}
+          aria-label="Call jazzrockers at +971 800509"
+          className="flex items-center gap-2 rounded-lg px-1.5 py-1 hover:opacity-80 transition-opacity focus:outline-none focus:ring-2 focus:ring-[#E31E24]"
+        >
           <Phone className="w-5 h-5 text-[#E31E24]" fill="currentColor" />
           <div className="flex flex-col text-left leading-tight">
             <span className="text-[11px] text-gray-500 font-semibold">Call Us</span>
             <span className="text-[15px] font-extrabold text-black">+971 800509</span>
           </div>
-        </div>
+        </a>
 
         <a
           href={getWhatsAppUrl(JAZZROCKERS_WHATSAPP_NUMBER, DEFAULT_GENERAL_ENQUIRY_MESSAGE)}
