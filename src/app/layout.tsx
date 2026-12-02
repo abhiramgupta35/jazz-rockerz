@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { SiteBackground } from "@/components/layout/SiteBackground";
 import { Header } from "@/components/layout/Header";
@@ -78,6 +79,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={barlow.variable} suppressHydrationWarning>
       <body className="font-sans antialiased min-h-screen text-brand-dark selection:bg-brand-primary selection:text-white relative bg-[#FBFBFE]" suppressHydrationWarning>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PCDQRSG7"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
         <SiteBackground />
         <ModalProvider>
           <div className="relative z-10 flex flex-col min-h-screen justify-between">
