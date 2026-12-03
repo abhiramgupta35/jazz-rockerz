@@ -61,6 +61,7 @@ export const FreeTrialModal: React.FC = () => {
             <FreeTrialForm
               defaultProgram={defaultProgram}
               compact
+              onSuccess={closeModal}
               className="shadow-2xl border-2 border-brand-primary/20"
             />
           </motion.div>

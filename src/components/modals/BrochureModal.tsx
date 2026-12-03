@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -20,6 +21,7 @@ import { submitLead } from "@/lib/leadSubmission";
 import { trackEvent } from "@/lib/analytics";
 
 export const BrochureModal: React.FC = () => {
+  const router = useRouter();
   const { isBrochureOpen, closeBrochureModal, openModal } = useModal();
 
   const [name, setName] = useState("");
@@ -46,6 +48,7 @@ export const BrochureModal: React.FC = () => {
     if (isBrochureOpen) {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
+      router.prefetch("/thank-you/brochure");
     } else {
       document.body.style.overflow = "unset";
       // Reset state on close after animation
@@ -60,7 +63,7 @@ export const BrochureModal: React.FC = () => {
       document.body.style.overflow = "unset";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isBrochureOpen, closeBrochureModal]);
+  }, [isBrochureOpen, closeBrochureModal, router]);
 
   const triggerDownload = () => {
     const link = document.createElement("a");
@@ -135,6 +138,11 @@ export const BrochureModal: React.FC = () => {
       form_name: "brochure_download",
       student_age: age.trim(),
     });
+
+    const params = new URLSearchParams();
+    if (name.trim()) params.set("name", name.trim());
+    closeBrochureModal();
+    router.push(`/thank-you/brochure?${params.toString()}`);
   };
 
   return (

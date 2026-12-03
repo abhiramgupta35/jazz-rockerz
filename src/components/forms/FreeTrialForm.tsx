@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import {
   User,
   Phone,
@@ -50,6 +51,7 @@ export const FreeTrialForm: React.FC<FreeTrialFormProps> = ({
   defaultBranch = "",
   onSuccess,
 }) => {
+  const router = useRouter();
   const [parentName, setParentName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [childAge, setChildAge] = useState("");
@@ -68,6 +70,11 @@ export const FreeTrialForm: React.FC<FreeTrialFormProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
+
+  // Prefetch thank-you route so redirect after submit is instant
+  useEffect(() => {
+    router.prefetch("/thank-you/trial");
+  }, [router]);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -170,6 +177,13 @@ export const FreeTrialForm: React.FC<FreeTrialFormProps> = ({
     });
 
     onSuccess?.();
+
+    const params = new URLSearchParams();
+    if (parentName.trim()) params.set("name", parentName.trim());
+    if (interestedIn.trim()) params.set("program", interestedIn.trim());
+    const resolvedBranch = branchObj ? branchObj.name : preferredBranch.trim();
+    if (resolvedBranch) params.set("branch", resolvedBranch);
+    router.push(`/thank-you/trial?${params.toString()}`);
   };
 
   return (
