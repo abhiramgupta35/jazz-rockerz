@@ -73,7 +73,7 @@ export const FreeTrialForm: React.FC<FreeTrialFormProps> = ({
 
   // Prefetch thank-you route so redirect after submit is instant
   useEffect(() => {
-    router.prefetch("/thank-you/trial");
+    router.prefetch("/form-submit");
   }, [router]);
 
   // Close dropdown on click outside
@@ -183,7 +183,7 @@ export const FreeTrialForm: React.FC<FreeTrialFormProps> = ({
     if (interestedIn.trim()) params.set("program", interestedIn.trim());
     const resolvedBranch = branchObj ? branchObj.name : preferredBranch.trim();
     if (resolvedBranch) params.set("branch", resolvedBranch);
-    router.push(`/thank-you/trial?${params.toString()}`);
+    router.push(`/form-submit?${params.toString()}`);
   };
 
   return (

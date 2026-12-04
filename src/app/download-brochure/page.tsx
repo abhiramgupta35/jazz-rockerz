@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { BrochureThankYouContent } from "@/components/thank-you/BrochureThankYouContent";
 
 export const metadata: Metadata = {
-  title: "Thank You — Program Brochure | jazzrockers",
+  title: "Thank You — Download Brochure | jazzrockers",
   description:
     "Thank you for downloading the jazzrockers Performing Arts Academy program brochure.",
   robots: {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BrochureThankYouPage() {
+export default function DownloadBrochurePage() {
   return (
     <Suspense fallback={<div className="min-h-[70vh]" />}>
       <BrochureThankYouContent />

@@ -48,7 +48,7 @@ export const BrochureModal: React.FC = () => {
     if (isBrochureOpen) {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
-      router.prefetch("/thank-you/brochure");
+      router.prefetch("/download-brochure");
     } else {
       document.body.style.overflow = "unset";
       // Reset state on close after animation
@@ -142,7 +142,7 @@ export const BrochureModal: React.FC = () => {
     const params = new URLSearchParams();
     if (name.trim()) params.set("name", name.trim());
     closeBrochureModal();
-    router.push(`/thank-you/brochure?${params.toString()}`);
+    router.push(`/download-brochure?${params.toString()}`);
   };
 
   return (
